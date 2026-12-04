@@ -14,7 +14,7 @@ npx skills add FeraTerra/quant-execution-skill
 
 ### Pair with the Local C++23 MCP Server
 ```bash
-claude mcp add feraterra -- uvx mcp-server-feraterra
+claude mcp add feraterra -- uvx --from git+https://github.com/FeraTerra/mcp-server-feraterra.git mcp-server-feraterra
 ```
 
 ### Cursor Project Rule
