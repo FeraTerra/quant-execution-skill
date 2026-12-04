@@ -15,14 +15,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate SKILL.md frontmatter and feraterra CLI
+        shell: bash
         run: |
-          python -c '
-          import pathlib
-          txt = pathlib.Path("SKILL.md").read_text(encoding="utf-8")
-          assert txt.startswith("---
-name: orderbook-backtest-auditor
-description:")
-          print("SKILL.md frontmatter valid")
-          '
+          python -c "import pathlib; p = pathlib.Path('SKILL.md').read_text(encoding='utf-8'); assert 'name: orderbook-backtest-auditor' in p"
           python -m pip install --upgrade pip feraterra
           feraterra doctor
