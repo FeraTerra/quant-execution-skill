@@ -33,4 +33,4 @@ Audits quantitative trading bots and backtesting loops so strategies do not blow
      feraterra doctor
      feraterra replay --trace <tape.trace.jsonl> --bot <bot.py> --cancel-latency-ms 140 --json-out audit.json
      ```
-   - Or connect the MCP server (`claude mcp add feraterra -- uvx mcp-server-feraterra`) to call `feraterra_simulate_strategy`.
+   - Or connect the MCP server (`claude mcp add feraterra -- uvx --from git+https://github.com/FeraTerra/mcp-server-feraterra.git mcp-server-feraterra`) to call `feraterra_simulate_strategy`.
