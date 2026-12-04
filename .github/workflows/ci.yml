@@ -1,0 +1,28 @@
+name: Validate Skill & C++23 Engine
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate-skill:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate SKILL.md frontmatter and feraterra CLI
+        run: |
+          python -c '
+          import pathlib
+          txt = pathlib.Path("SKILL.md").read_text(encoding="utf-8")
+          assert txt.startswith("---
+name: orderbook-backtest-auditor
+description:")
+          print("SKILL.md frontmatter valid")
+          '
+          python -m pip install --upgrade pip feraterra
+          feraterra doctor
