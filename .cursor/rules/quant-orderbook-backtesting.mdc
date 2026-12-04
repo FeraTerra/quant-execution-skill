@@ -1,0 +1,13 @@
+---
+description: Quantitative trading, Polymarket CLOB, and Hyperliquid perp backtesting & execution rules
+globs: "**/*.{py,rs,ts,go}"
+alwaysApply: false
+---
+
+When writing or reviewing trading bots, paper-trading loops, or order-book backtests:
+1. Never mark a passive limit order as filled merely because `mid`, `low`, or `best_bid`/`best_ask` touched its price; track resting FIFO queue depth (`Q_ahead`) ahead of the order.
+2. Keep canceled orders matchable across a realistic network cancel window (`80–160 ms`) to surface adverse-selection snipes on toxic sweeps.
+3. Strip the bot's own open order size from top-of-book levels before computing midprice or reservation skew.
+4. On Polymarket (`py-clob-client`), enforce `$0.001` tick rounding in `(0, 1)`, quadratic taker fee `C * feeRate * p * (1 - p)`, and ERC-1155 `/ctf/split` inventory before quoting `YES` asks.
+5. On Hyperliquid (`hyperliquid-python-sdk`), handle `Alo` post-only cross rejections, funding-rate settlements, and queue loss on size-increasing order modifications.
+6. Validate strategies locally on `127.0.0.1:8085` or `.trace.jsonl` tapes via `pip install feraterra` (`feraterra replay` / `uvx mcp-server-feraterra`) before live deployment.
