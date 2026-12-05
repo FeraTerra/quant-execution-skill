@@ -31,6 +31,8 @@ Audits quantitative trading bots and backtesting loops so strategies do not blow
      ```bash
      pip install feraterra
      feraterra doctor
-     feraterra replay --trace <tape.trace.jsonl> --bot <bot.py> --cancel-latency-ms 140 --json-out audit.json
+     feraterra benchmark --pack polymarket_news_shock --bot <bot.py> --cancel-latency-ms 140 --json-out audit.json
+     feraterra import --input <tardis_or_hl_l2> --out tape.trace.jsonl
+     feraterra replay --trace tape.trace.jsonl --bot <bot.py> --cancel-latency-ms 140 --json-out replay.json
      ```
-   - Or connect the MCP server (`claude mcp add feraterra -- uvx --from git+https://github.com/FeraTerra/mcp-server-feraterra.git mcp-server-feraterra`) to call `feraterra_simulate_strategy`.
+   - Or connect the 1-click Remote HTTP MCP server (`claude mcp add --transport http feraterra https://mcp.feraterra.app/mcp`) or local stdio MCP (`claude mcp add feraterra -- uvx --from git+https://github.com/FeraTerra/mcp-server-feraterra.git mcp-server-feraterra`) to call `feraterra_simulate_strategy`.
