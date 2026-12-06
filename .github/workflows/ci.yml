@@ -1,4 +1,4 @@
-name: Validate Skill & C++23 Engine
+name: Validate Skill & Codex Bundle
 
 on:
   push:
@@ -6,17 +6,18 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   validate-skill:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Validate SKILL.md frontmatter and feraterra CLI
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate manifests, SKILL.md frontmatter, and feraterra CLI
         shell: bash
         run: |
-          python -c "import pathlib; p = pathlib.Path('SKILL.md').read_text(encoding='utf-8'); assert 'name: orderbook-backtest-auditor' in p"
-          python -m pip install --upgrade pip feraterra
-          feraterra doctor
+          python3 -c "import json, pathlib; p = json.loads(pathlib.Path('plugin.json').read_text()); assert p['name'] == 'feraterra'; c = json.loads(pathlib.Path('.codex-plugin/plugin.json').read_text()); assert c['interface']['composerIcon'] == './assets/icon.svg'; s = pathlib.Path('SKILL.md').read_text(encoding='utf-8'); assert 'name: orderbook-backtest-auditor' in s"
+          python3 -m venv .venv
+          .venv/bin/pip install --upgrade pip feraterra
+          .venv/bin/feraterra doctor
