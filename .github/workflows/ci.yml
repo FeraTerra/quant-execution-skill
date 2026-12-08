@@ -21,4 +21,6 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip install --upgrade pip "feraterra>=1.1.1"
           .venv/bin/feraterra doctor
-          .venv/bin/feraterra arb-sim --scenario polymarket_complement_arb --mode simultaneous_ioc --steps 36 --order-latency-ms 35
+          .venv/bin/feraterra arb-sim --help > /dev/null
+          .venv/bin/feraterra tune --help > /dev/null
+          .venv/bin/python -m arenatwin.arb_simulator --self-test
