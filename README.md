@@ -12,7 +12,7 @@ Portable **`SKILL.md`** and **Cursor `.mdc` rule** teaching **Claude Code**, **C
 npx skills add FeraTerra/quant-execution-skill
 ```
 
-### Pair with the Local C++23 MCP Server (`v1.2.1+`)
+### Pair with the Local C++23 MCP Server (`v1.3.0+`)
 ```bash
 # Remote zero-install HTTP MCP or local npx / uvx stdio:
 claude mcp add --transport http feraterra https://mcp.feraterra.app/mcp
