@@ -17,7 +17,8 @@ jobs:
       - name: Validate manifests, SKILL.md frontmatter, and feraterra CLI
         shell: bash
         run: |
-          python3 -c "import json, pathlib; p = json.loads(pathlib.Path('plugin.json').read_text()); assert p['name'] == 'feraterra'; c = json.loads(pathlib.Path('.codex-plugin/plugin.json').read_text()); assert c['interface']['composerIcon'] == './assets/icon.svg'; s = pathlib.Path('SKILL.md').read_text(encoding='utf-8'); assert 'name: orderbook-backtest-auditor' in s"
+          python3 -c "import json, pathlib; p = json.loads(pathlib.Path('plugin.json').read_text()); assert p['name'] == 'feraterra'; c = json.loads(pathlib.Path('.codex-plugin/plugin.json').read_text()); assert c['interface']['composerIcon'] == './assets/icon.svg'; s = pathlib.Path('SKILL.md').read_text(encoding='utf-8'); assert 'name: orderbook-backtest-auditor' in s; assert s == pathlib.Path('orderbook-backtest-auditor/SKILL.md').read_text(encoding='utf-8') == pathlib.Path('skills/orderbook-backtest-auditor/SKILL.md').read_text(encoding='utf-8')"
           python3 -m venv .venv
-          .venv/bin/pip install --upgrade pip feraterra
+          .venv/bin/pip install --upgrade pip "feraterra>=1.1.1"
           .venv/bin/feraterra doctor
+          .venv/bin/feraterra arb-sim --scenario polymarket_complement_arb --mode simultaneous_ioc --steps 36 --order-latency-ms 35

@@ -19,6 +19,10 @@ When writing, reviewing, or debugging algorithmic trading bots, market makers, o
 3. **Prevent Self-BBO Reservation Feedback Loops**
    - Exclude the bot's own resting order size from `best_bid` and `best_ask` before computing midprice, microprice, or inventory skew so an orphaned quote never anchors its own fair value.
 
-4. **Enforce Venue-Specific Microstructure Invariants**
+4. **Never Assume Atomic Two-Book Arbitrage Fills (`YES + NO` or Spot/Perp Basis)**
+   - Polymarket `ask_YES + ask_NO < $1.00` complement windows and Hyperliquid spot-vs-perp cash-and-carry trades execute across two independent FIFO order books without cross-book atomicity.
+   - Model competing sniper sweep latency (`sniper_latency_ms` vs `order_latency_ms`) and broken-leg flatten slippage across `simultaneous_ioc`, `maker_hedge_taker`, and `passive_maker_both` (e.g. `feraterra arb-sim --live`).
+
+5. **Enforce Venue-Specific Microstructure Invariants**
    - **Polymarket CLOB (`py-clob-client`):** Query and refresh each market's active tick size (`0.01`, `0.001`, `0.0001`, etc. via `/tick-size`) and quantize order prices to that market-specific increment within `(0, 1)`, apply dynamic quadratic taker fees `C * feeRate * p * (1 - p)`, and verify ERC-1155 Conditional Token Framework (`/ctf/split`) collateral before quoting `YES` asks.
-   - **Hyperliquid Perps (`hyperliquid-python-sdk`):** Handle `Alo` (`Add Liquidity Only`) post-only cross rejections, funding-rate settlements, cross-margin maintenance thresholds, and FIFO queue loss on size-increasing `modify` calls.
+   - **Hyperliquid Perps (`hyperliquid-python-sdk`):** Handle `Alo` (`Add Liquidity Only`) post-only cross rejections, funding-rate settlements (`funding_delta_phi`), cross-margin maintenance thresholds, and FIFO queue loss on size-increasing `modify` calls.
