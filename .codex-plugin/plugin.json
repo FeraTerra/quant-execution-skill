@@ -1,6 +1,6 @@
 {
   "name": "feraterra",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Deterministic C++23 L3 FIFO order-book, multi-leg arbitrage, and prediction-market backtester for Polymarket and Hyperliquid with hosted Streamable HTTP MCP gateway.",
   "author": {
     "name": "FeraTerra",
