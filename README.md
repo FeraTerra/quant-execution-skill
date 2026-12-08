@@ -12,7 +12,7 @@ Portable **`SKILL.md`** and **Cursor `.mdc` rule** teaching **Claude Code**, **C
 npx skills add FeraTerra/quant-execution-skill
 ```
 
-### Pair with the Local C++23 MCP Server (`v1.1.1+`)
+### Pair with the Local C++23 MCP Server (`v1.2.0+`)
 ```bash
 # Remote zero-install HTTP MCP or local npx / uvx stdio:
 claude mcp add --transport http feraterra https://mcp.feraterra.app/mcp
@@ -25,6 +25,7 @@ Copy `.cursor/rules/quant-orderbook-backtesting.mdc` into your trading repositor
 
 ## Links
 - **Fera Terra C++23 Shadow-CLOB:** [https://feraterra.app](https://feraterra.app)
+- **Live Hyperliquid & Polymarket L2 Book-Walk Scanner:** [https://feraterra.app/tools/live-market-scanner](https://feraterra.app/tools/live-market-scanner)
 - **Live `0x` Wallet Audit & Closed-Loop C++23 Auto-Tuner:** [https://feraterra.app/audit](https://feraterra.app/audit)
 - **Two-Book Arbitrage & Basis Legging-Risk Simulator (Live Venue Books):** [https://feraterra.app/tools/arbitrage-legging-calculator](https://feraterra.app/tools/arbitrage-legging-calculator)
 - **Free Polymarket & Hyperliquid Fee / Queue Calculators:** [https://feraterra.app/tools](https://feraterra.app/tools)

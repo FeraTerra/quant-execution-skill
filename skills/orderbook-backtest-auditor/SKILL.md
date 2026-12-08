@@ -29,14 +29,15 @@ Audits quantitative trading bots and backtesting loops so strategies do not blow
 5. **Enforce Venue-Exact Inventory & Order Types:**
    - **Polymarket CLOB:** Query each market's active tick size (`0.01`, `0.001`, `0.0001` via `/tick-size`) within `($0.00, $1.00)`. Selling `YES` without prior `YES` inventory requires splitting USDC into `YES + NO` via CTF (`/ctf/split`). Taker fees follow `C * feeRate * p * (1 - p)`.
    - **Hyperliquid Perps:** `Alo` (`Add Liquidity Only` / post-only) orders reject rather than cross when the spread tightens in flight; `modify` operations that increase size lose FIFO `sequence_num` priority; perpetual PnL must account for funding settlements (`funding_delta_phi`).
-6. **Verify Execution Locally Against L3 FIFO Queues (`feraterra >= 1.1.1`):**
-   - When Python `>=3.11` is available, run deterministic L3 FIFO single-book, two-book arbitrage, and closed-loop `0x` wallet auto-tuning checks locally:
+6. **Verify Execution Locally Against L3 FIFO Queues & Live L2 Book-Walk (`feraterra >= 1.2.0`):**
+   - When Python `>=3.11` is available, run deterministic L3 FIFO single-book, two-book arbitrage, live L2 book-walk scanning, and closed-loop `0x` wallet auto-tuning checks locally:
      ```bash
      pip install -U feraterra
      feraterra doctor
+     feraterra scan --venue all --direction positive --clip-usd 5000
      feraterra benchmark --pack polymarket_news_shock --bot <bot.py> --cancel-latency-ms 140 --json-out audit.json
      feraterra arb-sim --scenario polymarket_complement_arb --mode simultaneous_ioc --order-latency-ms 35 --sniper-latency-ms 12
      feraterra arb-sim --scenario polymarket_complement_arb --live --order-latency-ms 25
      feraterra tune 0xYourPolymarketOrHyperliquidWallet --venue auto
      ```
-   - Or connect the 1-click Remote HTTP MCP server (`claude mcp add --transport http feraterra https://mcp.feraterra.app/mcp`) or local stdio MCP (`claude mcp add feraterra -- uvx mcp-server-feraterra` / `npx -y mcp-server-feraterra`) to call `feraterra_simulate_strategy`, `feraterra_simulate_arbitrage`, `feraterra_audit_wallet`, and `feraterra_tune_wallet`.
+   - Or connect the 1-click Remote HTTP MCP server (`claude mcp add --transport http feraterra https://mcp.feraterra.app/mcp`) or local stdio MCP (`claude mcp add feraterra -- uvx mcp-server-feraterra` / `npx -y mcp-server-feraterra`) to call `feraterra_scan_markets`, `feraterra_simulate_strategy`, `feraterra_simulate_arbitrage`, `feraterra_audit_wallet`, and `feraterra_tune_wallet`.
