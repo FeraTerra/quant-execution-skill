@@ -6,7 +6,7 @@ alwaysApply: false
 
 # Quantitative Order-Book Backtesting & Execution Rules
 
-When writing, reviewing, or debugging algorithmic trading bots, market makers, or backtesting scripts:
+When writing, reviewing, or debugging algorithmic trading bots, market makers, copy-trading scripts, or backtesting loops:
 
 1. **Never Assume `Touch = Fill` on Resting Limit Orders**
    - In a Price-Time (FIFO) Central Limit Order Book (CLOB), a newly submitted passive order at price `p` sits behind existing resting depth `Q_ahead`.
@@ -21,8 +21,11 @@ When writing, reviewing, or debugging algorithmic trading bots, market makers, o
 
 4. **Never Assume Atomic Two-Book Arbitrage Fills (`YES + NO` or Spot/Perp Basis)**
    - Polymarket `ask_YES + ask_NO < $1.00` complement windows and Hyperliquid spot-vs-perp cash-and-carry trades execute across two independent FIFO order books without cross-book atomicity.
-   - Model competing sniper sweep latency (`sniper_latency_ms` vs `order_latency_ms`) and broken-leg flatten slippage across `simultaneous_ioc`, `maker_hedge_taker`, and `passive_maker_both` (e.g. `feraterra arb-sim --live`).
+   - Model competing sniper sweep latency (`sniper_latency_ms` vs `order_latency_ms`) and broken-leg flatten slippage across `simultaneous_ioc`, `maker_hedge_taker`, and `passive_maker_both` (for example `feraterra arb-sim --live`).
 
-5. **Enforce Venue-Specific Microstructure Invariants**
-   - **Polymarket CLOB (`py-clob-client`):** Query and refresh each market's active tick size (`0.01`, `0.001`, `0.0001`, etc. via `/tick-size`) and quantize order prices to that market-specific increment within `(0, 1)`, apply dynamic quadratic taker fees `C * feeRate * p * (1 - p)`, and verify ERC-1155 Conditional Token Framework (`/ctf/split`) collateral before quoting `YES` asks.
+5. **Never Assume Zero-Bleed `0x` Whale Copy-Trading**
+   - Mirroring a public Polymarket or Hyperliquid `0x` wallet suffers detection lag (`250-5000 ms`), L2 queue depletion from the whale's clip and competing followers, and taker fee drag (`feraterra copy-sim 0xWhale --latency-ms 250,1000,3000`).
+
+6. **Enforce Venue-Specific Microstructure Invariants**
+   - **Polymarket CLOB (`py-clob-client`):** Query and refresh each market's active tick size (`0.01`, `0.001`, `0.0001`, etc. via `/tick-size`) and quantize order prices to that market-specific increment within `(0, 1)`, apply dynamic quadratic taker fees `C * feeRate * p * (1 - p)`, and check ERC-1155 Conditional Token Framework (`/ctf/split`) collateral before quoting `YES` asks.
    - **Hyperliquid Perps (`hyperliquid-python-sdk`):** Handle `Alo` (`Add Liquidity Only`) post-only cross rejections, funding-rate settlements (`funding_delta_phi`), cross-margin maintenance thresholds, and FIFO queue loss on size-increasing `modify` calls.
