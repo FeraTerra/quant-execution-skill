@@ -19,8 +19,11 @@ jobs:
         run: |
           python3 -c "import json, pathlib; p = json.loads(pathlib.Path('plugin.json').read_text()); assert p['name'] == 'feraterra'; c = json.loads(pathlib.Path('.codex-plugin/plugin.json').read_text()); assert c['interface']['composerIcon'] == './assets/icon.svg'; s = pathlib.Path('SKILL.md').read_text(encoding='utf-8'); assert 'name: orderbook-backtest-auditor' in s; assert s == pathlib.Path('orderbook-backtest-auditor/SKILL.md').read_text(encoding='utf-8') == pathlib.Path('skills/orderbook-backtest-auditor/SKILL.md').read_text(encoding='utf-8')"
           python3 -m venv .venv
-          .venv/bin/pip install --upgrade pip "feraterra>=1.3.3"
+          .venv/bin/pip install --upgrade pip "feraterra>=2.0.0"
           .venv/bin/feraterra doctor --billing-port 0
+          .venv/bin/feraterra radar --help > /dev/null
+          .venv/bin/feraterra cockpit --help > /dev/null
+          .venv/bin/feraterra whales --help > /dev/null
           .venv/bin/feraterra arb-sim --help > /dev/null
           .venv/bin/feraterra scan --help > /dev/null
           .venv/bin/feraterra tune --help > /dev/null
